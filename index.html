@@ -1,26 +1,149 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Responsive Form</title>
-    <script type="text/javascript" src="loadloc.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Example</title>
 </head>
+
 <body>
+  <h1>Form</h1>
 
-<header>Using CSS to style an HTML Form</header>
-<article>
-<div>
-  <form id="myform" action="">
-    <!-- TODO TODO TODO -->
+  <form action="#" method="post" novalidate>
 
-    <!-- List of Countries -->
-    <select id="loc" name="country1">
-    </select>
+    <!-- ================= Personal Information ================= -->
+    <fieldset>
+      <legend>Personal Information</legend>
 
+      <label for="title">Title</label>
+      <select id="title" name="title">
+        <option value="">--</option>
+        <option>Mr.</option>
+        <option>Mrs.</option>
+        <option>Ms.</option>
+      </select>
+
+      <label for="firstName">First name *</label>
+      <input
+        type="text"
+        id="firstName"
+        name="firstName"
+        required
+        placeholder="Your first name here"
+      />
+
+      <label for="lastName">Last name *</label>
+      <input
+        type="text"
+        id="lastName"
+        name="lastName"
+        required
+        placeholder="Your last name here"
+      />
+
+      <label for="email">Email *</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        required
+        placeholder="youremail@server.com"
+      />
+    </fieldset>
+
+    <!-- ================= Address ================= -->
+    <fieldset>
+      <legend>Address</legend>
+
+      <label for="street">Street *</label>
+      <input
+        type="text"
+        id="street"
+        name="street"
+        required
+        placeholder="Street, number, apartment"
+      />
+
+      <label for="city">City *</label>
+      <input
+        type="text"
+        id="city"
+        name="city"
+        required
+        placeholder="City"
+      />
+
+      <label for="postalCode">Postal code *</label>
+      <input
+        type="text"
+        id="postalCode"
+        name="postalCode"
+        required
+        placeholder="DDDD-DDD"
+        pattern="[0-9]{4}-[0-9]{3}"
+      />
+
+      <label for="country">Country *</label>
+      <select id="country" name="country" required>
+        <option value=""></option>
+      </select>
+    </fieldset>
+
+    <!-- ================= Payment Details ================= -->
+    <fieldset>
+      <legend>Payment details</legend>
+
+      <p>Credit Card *</p>
+      <label>
+        <input type="radio" name="cardType" value="amex" required />
+        American Express
+      </label>
+      <label>
+        <input type="radio" name="cardType" value="mastercard" />
+        Mastercard
+      </label>
+      <label>
+        <input type="radio" name="cardType" value="visa" />
+        Visa
+      </label>
+      <label>
+        <input type="radio" name="cardType" value="sas" />
+        SAS Card
+      </label>
+
+      <label for="cardNumber">Card number *</label>
+      <input
+        type="text"
+        id="cardNumber"
+        name="cardNumber"
+        required
+        placeholder="13 to 19 digits"
+        pattern="[0-9]{13,19}"
+      />
+
+      <label for="expiry">Expiry date *</label>
+      <input
+        type="month"
+        id="expiry"
+        name="expiry"
+        required
+      />
+    </fieldset>
+
+    <!-- ================= Terms ================= -->
+    <fieldset>
+      <legend>Terms and Conditions</legend>
+
+      <label>
+        <input type="checkbox" name="terms" required />
+        I agree to the terms and conditions
+      </label>
+    </fieldset>
+
+    <button type="submit">Submit my details</button>
   </form>
-</div>
-</article>
-<footer>pedromoreira 2024</footer>
+
+  <!-- script que carrega os países -->
+  <script src="loadloc.js" defer></script>
 </body>
 </html>
