@@ -155,3 +155,6 @@ fieldset:last-of-type label {
   body { padding: 12px; }
   form { padding: 10px; }
 }
+
+.error-msg { color: #ef4444; }
+[aria-invalid="true"] { border-color: #ef4444 !important; }
